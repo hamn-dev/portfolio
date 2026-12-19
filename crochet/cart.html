@@ -1,0 +1,562 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Love Plush | Cart</title>
+
+
+    <!-- FONT AWESOME -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- MAIN CSS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700&display=swap">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="180x180">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+    ====================================================== -->
+
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-heart"></i>
+            Love Plush
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="collection.html">Collection</a>
+            <a href="story.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <a class="cart-btn" href="cart.html" aria-label="Shopping cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN CART
+    ====================================================== -->
+
+    <main class="cart-page">
+
+
+        <!-- =================================================
+             CART HEADER
+        ================================================== -->
+
+        <section class="cart-header">
+
+            <p>
+                ♡ Your handmade favorites
+            </p>
+
+            <h1>
+                Your <span>Cart</span>
+            </h1>
+
+            <p>
+                Review your lovely little creations before checkout.
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CART CONTAINER
+        ================================================== -->
+
+        <section class="cart-container">
+
+
+            <!-- =============================================
+                 CART PRODUCTS
+            ============================================== -->
+
+            <div id="cartItems">
+
+                <!--
+                    Products will be added here
+                    automatically by cart.js
+                -->
+
+            </div>
+
+
+
+            <!-- =============================================
+                 CART SUMMARY
+            ============================================== -->
+
+            <div class="cart-summary">
+
+                <h2>
+                    Order Summary
+                </h2>
+
+
+                <!-- TOTAL ITEMS -->
+
+                <div class="summary-row">
+
+                    <span>
+                        Total Items
+                    </span>
+
+                    <strong id="totalItems">
+                        0
+                    </strong>
+
+                </div>
+
+
+
+                <!-- ORIGINAL PRICE -->
+
+                <div class="summary-row">
+
+                    <span>
+                        Original Price
+                    </span>
+
+                    <del id="originalPrice">
+                        Rs. 0
+                    </del>
+
+                </div>
+
+
+
+                <!-- DISCOUNT -->
+
+                <div class="summary-row">
+
+                    <span>
+                        Discount
+                    </span>
+
+                    <strong id="discountAmount">
+                        - Rs. 0
+                    </strong>
+
+                </div>
+
+                <div class="summary-row">
+
+    <span>
+        Discounted Price
+    </span>
+
+    <strong id="discountedPrice">
+        Rs. 0
+    </strong>
+
+</div>
+
+                
+
+
+
+                <!-- DELIVERY FEE -->
+
+                <div class="summary-row">
+
+                    <span>
+                        Delivery Fee
+                    </span>
+
+                    <strong id="deliveryFee">
+                        Rs. 0
+                    </strong>
+
+                </div>
+
+
+
+                <!-- LIGHT DIVIDER -->
+
+                <hr class="summary-divider">
+
+
+
+                <!-- FINAL PRICE -->
+
+                <div class="summary-row final-summary-row">
+
+                    <span>
+                        Total Price
+                    </span>
+
+                    <strong id="totalPrice">
+                        Rs. 0
+                    </strong>
+
+                </div>
+
+
+
+                <!-- BUY NOW -->
+
+                <button
+                    type="button"
+                    id="buyNowBtn"
+                    class="buy-now"
+                >
+
+                    Buy Now
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ORDER FORM MODAL
+        ================================================== -->
+
+        <div
+            id="orderModal"
+            class="order-modal"
+        >
+
+
+            <div class="order-form">
+
+
+                <!-- CLOSE BUTTON -->
+
+                <button
+                    type="button"
+                    id="closeOrderModal"
+                    class="close-order"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+
+
+
+                <!-- FORM TITLE -->
+
+                <h2>
+                    Complete Your Order ♡
+                </h2>
+
+
+                <p class="order-subtitle">
+                    Please enter your details to place your order.
+                </p>
+
+
+
+                <!-- =========================================
+                     ORDER FORM
+                ========================================== -->
+
+                <form id="orderForm">
+
+
+                    <!-- NAME -->
+
+                    <!-- <div class="form-group">
+
+                        <label for="customerName">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customerName"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                    </div> -->
+
+
+
+                    <!-- PHONE -->
+<!-- 
+                    <div class="form-group">
+
+                        <label for="customerPhone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customerPhone"
+                            placeholder="03XXXXXXXXX"
+                            maxlength="11"
+                            inputmode="numeric"
+                            pattern="[0-9]{11}"
+                            required
+                        >
+
+                    </div> -->
+
+
+
+                    <!-- DELIVERY LOCATION -->
+
+                    <!-- <div class="form-group">
+
+                        <label for="customerLocation">
+                            📍 Delivery Location
+                        </label>
+
+                        <textarea
+                            id="customerLocation"
+                            placeholder="Enter your complete delivery address"
+                            rows="3"
+                            required
+                        ></textarea>
+
+                    </div> -->
+
+
+
+                    <!-- =====================================
+                         CURRENT LOCATION
+                    ====================================== -->
+
+                    <!-- <div class="form-group">
+
+                        <label>
+                            🗺️ Map Location
+                        </label>
+
+
+                        <button
+                            type="button"
+                            id="getLocationBtn"
+                            class="location-btn"
+                        >
+
+                            📍 Use My Current Location
+
+                        </button>
+
+
+                        <p
+                            id="locationStatus"
+                            class="location-status"
+                        ></p>
+
+                    </div> -->
+
+
+
+                    <!-- HIDDEN COORDINATES -->
+
+                    <!-- <input
+                        type="hidden"
+                        id="latitude"
+                    >
+
+                    <input
+                        type="hidden"
+                        id="longitude"
+                    > -->
+
+
+
+                    <!-- =====================================
+                         PAYMENT METHOD
+                    ====================================== -->
+
+                    <div class="form-group">
+
+                        <label for="paymentMethod">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                            Payment Method
+
+                        </label>
+
+
+                        <select
+                            id="paymentMethod"
+                            required
+                        >
+
+                            <option value="">
+                                Select Payment Method
+                            </option>
+
+
+                            <option value="cod">
+                                Cash on Delivery
+                            </option>
+
+
+                            <option value="easypaisa">
+                                Easypaisa
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- =====================================
+                         CONTINUE TO PAYMENT
+                    ====================================== -->
+
+                    <button
+                        type="button"
+                        id="continuePaymentBtn"
+                        class="whatsapp-order"
+                    >
+
+                        <i class="fa-solid fa-credit-card"></i>
+
+                        Continue to Payment
+
+                    </button>
+
+
+
+                    <!-- =====================================
+                         ORDER PREVIEW
+                    ====================================== -->
+
+                    <div class="order-preview">
+
+
+                        <h3>
+                            Your Order
+                        </h3>
+
+
+                        <!-- PRODUCTS -->
+
+                        <div id="orderProducts">
+
+                            <!--
+                                Order products will be
+                                displayed by cart.js
+                            -->
+
+                        </div>
+
+
+
+                        <!-- ORDER TOTAL -->
+
+                        <div class="order-total">
+
+                            <span>
+                                Total
+                            </span>
+
+                            <strong id="orderTotal">
+                                Rs. 0
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                </form>
+
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer">
+        <div class="footer-columns">
+            <div>
+                <h2>Love Plush</h2>
+                <p>Handmade with love, one stitch at a time.</p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="collection.html">Collection</a>
+                <a href="story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <a href="https://wa.me/923332405510" target="_blank" rel="noopener noreferrer">WhatsApp: 0333 2405510</a>
+                <a href="mailto:hamnafareed827@gmail.com">hamnafareed827@gmail.com</a>
+            </div>
+        </div>
+
+        <p class="footer-bottom">© 2026 Love Plush. All rights reserved.</p>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/923332405510" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="ui.js"></script>
+
+
+
+    <!-- =====================================================
+         CART JAVASCRIPT
+    ====================================================== -->
+
+    <script src="cart.js"></script>
+
+
+
+</body>
+
+</html>

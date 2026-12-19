@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Love Plush | Payment</title>
+
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- MAIN CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700&display=swap">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="180x180">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-heart"></i>
+            Love Plush
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="collection.html">Collection</a>
+            <a href="story.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <a class="cart-btn" href="cart.html" aria-label="Shopping cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+
+<!-- =====================================================
+     PAYMENT PAGE
+===================================================== -->
+
+<main class="payment-page">
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <p>Almost there ♡</p>
+
+        <h1>
+            Complete Your <span>Order</span>
+        </h1>
+
+        <p>
+            Fill in your details and choose your preferred payment method.
+        </p>
+
+    </div>
+
+
+
+    <!-- =================================================
+         PAYMENT CONTAINER
+    ================================================== -->
+
+    <div class="payment-container">
+
+
+        <!-- =================================================
+             PAYMENT CARD
+        ================================================== -->
+
+        <section class="payment-card">
+
+
+            <!-- PAYMENT HEADING -->
+
+            <div class="payment-heading">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                <div>
+
+                    <h2>
+                        Payment Details
+                    </h2>
+
+                    <p>
+                        Choose how you would like to pay.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PAYMENT METHOD
+            ================================================== -->
+
+            <div class="selected-payment">
+
+                <span>
+                    <i class="fa-solid fa-wallet"></i>
+                    Payment Method
+                </span>
+
+                <select id="changePaymentMethod">
+
+                    <option value="cod">
+                        Cash on Delivery
+                    </option>
+
+                    <option value="easypaisa">
+                        Easypaisa
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PAYMENT DETAILS
+            ================================================== -->
+
+            <div
+                class="payment-method-details"
+                id="paymentMethodDetails"
+            >
+
+            </div>
+
+
+
+            <!-- =================================================
+                 CUSTOMER INFORMATION
+            ================================================== -->
+
+            <div class="customer-information">
+
+                <h3>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Customer Information
+
+                </h3>
+
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="customerName">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Full Name
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                    >
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="customerPhone">
+
+                        <i class="fa-solid fa-phone"></i>
+
+                        Phone Number
+
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="customerPhone"
+                        placeholder="03XX XXXXXXX"
+                        autocomplete="tel"
+                    >
+
+                </div>
+
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group">
+
+                    <label for="customerAddress">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Delivery Address
+
+                    </label>
+
+                    <textarea
+                        id="customerAddress"
+                        rows="3"
+                        placeholder="Enter your complete delivery address"
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     DELIVERY LOCATION
+                ================================================== -->
+
+                <div class="form-group">
+
+                    <label for="customerLocation">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Delivery Location
+
+                    </label>
+
+                    <textarea
+                        id="customerLocation"
+                        rows="3"
+                        placeholder="Type your location here, e.g. Bahria Town, Rawalpindi"
+                    ></textarea>
+
+
+                    <button
+                        type="button"
+                        class="location-btn"
+                        id="getLocationBtn"
+                    >
+
+                        <i class="fa-solid fa-location-crosshairs"></i>
+
+                        Use My Current Location
+
+                    </button>
+
+
+                    <p
+                        id="locationStatus"
+                        class="location-status"
+                    ></p>
+
+
+                    <input
+                        type="hidden"
+                        id="latitude"
+                    >
+
+                    <input
+                        type="hidden"
+                        id="longitude"
+                    >
+
+
+                    <div
+                        class="customer-map-box"
+                        id="customerMapBox"
+                        style="display:none;"
+                    >
+
+                        <a
+                            href="#"
+                            id="mapLink"
+                            target="_blank"
+                        >
+
+                            <i class="fa-solid fa-map-location-dot"></i>
+
+                            View Location on Google Maps
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PAYMENT NOTE -->
+
+                <div class="payment-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span>
+                        Please make sure your name, phone number,
+                        address and location are correct before placing
+                        your order.
+                    </span>
+
+                </div>
+
+
+
+                <!-- BUTTONS -->
+
+                <div class="payment-buttons">
+
+                    <button
+                        type="button"
+                        class="back-cart-btn"
+                        onclick="window.location.href='cart.html'"
+                    >
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Back to Cart
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="buy-now"
+                        id="placeOrderBtn"
+                    >
+
+                        <i class="fa-solid fa-check"></i>
+
+                        Place Order
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             ORDER SUMMARY
+        ================================================== -->
+
+        <aside class="payment-summary">
+
+            <h2>
+                Order Summary
+            </h2>
+
+
+            <div id="paymentItems"></div>
+
+
+            <hr class="summary-divider">
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong id="paymentSubtotal">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Delivery
+                </span>
+
+                <strong id="paymentDelivery">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <hr class="summary-divider">
+
+
+            <div class="summary-row final-summary-row">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="paymentTotal">
+                    Rs. 0
+                </strong>
+
+            </div>
+
+
+            <div class="secure-payment">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <span>
+                    Your order details are handled securely.
+                </span>
+
+            </div>
+
+        </aside>
+
+
+    </div>
+
+</main>
+
+
+    <footer class="footer">
+        <div class="footer-columns">
+            <div>
+                <h2>Love Plush</h2>
+                <p>Handmade with love, one stitch at a time.</p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="collection.html">Collection</a>
+                <a href="story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <a href="https://wa.me/923332405510" target="_blank" rel="noopener noreferrer">WhatsApp: 0333 2405510</a>
+                <a href="mailto:hamnafareed827@gmail.com">hamnafareed827@gmail.com</a>
+            </div>
+        </div>
+
+        <p class="footer-bottom">© 2026 Love Plush. All rights reserved.</p>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/923332405510" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="ui.js"></script>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* =====================================================
+       CART
+    ===================================================== */
+
+    /* Products set to quantity 0 in the cart are not ordered */
+
+    let cart =
+        (JSON.parse(localStorage.getItem("cart")) || [])
+            .filter(item => Number(item.quantity) > 0);
+
+
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
+
+    const paymentItems =
+        document.getElementById("paymentItems");
+
+    const paymentSubtotal =
+        document.getElementById("paymentSubtotal");
+
+    const paymentDelivery =
+        document.getElementById("paymentDelivery");
+
+    const paymentTotal =
+        document.getElementById("paymentTotal");
+
+    const cartCount =
+        document.getElementById("cartCount");
+
+
+
+    /* =====================================================
+       SAFE PRICE FUNCTION
+       FIXES NaN
+    ===================================================== */
+
+    function getSafePrice(price) {
+
+        if (price === null || price === undefined) {
+            return 0;
+        }
+
+        /*
+         Removes:
+         Rs.
+         Rs
+         commas
+         spaces
+        */
+
+        let cleanPrice = String(price)
+            .replace(/Rs\.?/gi, "")
+            .replace(/,/g, "")
+            .trim();
+
+        let numberPrice = parseFloat(cleanPrice);
+
+        if (isNaN(numberPrice)) {
+            return 0;
+        }
+
+        return numberPrice;
+
+    }
+
+
+
+    /* =====================================================
+       SAFE QUANTITY FUNCTION
+    ===================================================== */
+
+    function getSafeQuantity(quantity) {
+
+        let numberQuantity =
+            parseInt(quantity);
+
+        if (
+            isNaN(numberQuantity) ||
+            numberQuantity < 1
+        ) {
+
+            return 1;
+
+        }
+
+        return numberQuantity;
+
+    }
+
+
+
+    /* =====================================================
+       CART COUNT
+    ===================================================== */
+
+    let totalQuantity = 0;
+
+    cart.forEach(function (item) {
+
+        totalQuantity +=
+            getSafeQuantity(item.quantity);
+
+    });
+
+    cartCount.textContent =
+        totalQuantity;
+
+
+
+    /* =====================================================
+       ORDER SUMMARY
+    ===================================================== */
+
+    function loadOrderSummary() {
+
+        paymentItems.innerHTML = "";
+
+        let subtotal = 0;
+
+
+        /* EMPTY CART */
+
+        if (cart.length === 0) {
+
+            paymentItems.innerHTML = `
+                <p style="
+                    text-align:center;
+                    color:#8c8179;
+                    padding:15px 0;
+                ">
+                    Your cart is empty.
+                </p>
+            `;
+
+            paymentSubtotal.textContent =
+                "Rs. 0";
+
+            paymentDelivery.textContent =
+                "Rs. 0";
+
+            paymentTotal.textContent =
+                "Rs. 0";
+
+            return;
+
+        }
+
+
+
+        /* =================================================
+           LOOP CART ITEMS
+        ================================================= */
+
+        cart.forEach(function (item) {
+
+
+            const quantity =
+                getSafeQuantity(item.quantity);
+
+
+            const price =
+                getSafePrice(item.price);
+
+
+            const itemTotal =
+                price * quantity;
+
+
+            subtotal +=
+                itemTotal;
+
+
+
+            /* ITEM BOX */
+
+            const itemBox =
+                document.createElement("div");
+
+            itemBox.className =
+                "summary-row";
+
+
+            itemBox.innerHTML = `
+
+                <span>
+                    ${item.name || "Product"}
+                    × ${quantity}
+                </span>
+
+                <strong>
+                    Rs. ${itemTotal.toLocaleString()}
+                </strong>
+
+            `;
+
+
+            paymentItems.appendChild(
+                itemBox
+            );
+
+        });
+
+
+
+        /* =================================================
+           DELIVERY FEE
+        ================================================= */
+
+        const deliveryFee =
+            subtotal > 0 ? 200 : 0;
+
+
+
+        /* =================================================
+           FINAL TOTAL
+        ================================================= */
+
+        const total =
+            subtotal + deliveryFee;
+
+
+
+        /* =================================================
+           DISPLAY
+        ================================================= */
+
+        paymentSubtotal.textContent =
+            "Rs. " +
+            subtotal.toLocaleString();
+
+
+        paymentDelivery.textContent =
+            "Rs. " +
+            deliveryFee.toLocaleString();
+
+
+        paymentTotal.textContent =
+            "Rs. " +
+            total.toLocaleString();
+
+
+
+        /* =================================================
+           SAVE TOTAL
+        ================================================= */
+
+        localStorage.setItem(
+            "orderTotal",
+            total
+        );
+
+    }
+
+
+
+    loadOrderSummary();
+
+
+
+    /* =====================================================
+       PAYMENT METHOD
+    ===================================================== */
+
+    const paymentSelect =
+        document.getElementById(
+            "changePaymentMethod"
+        );
+
+    const paymentDetails =
+        document.getElementById(
+            "paymentMethodDetails"
+        );
+
+
+
+    /* YOUR EASYPAISA NUMBER */
+
+    const easypaisaNumber =
+        "03705637450";
+
+
+    paymentDetails.addEventListener(
+        "click",
+        async function (event) {
+
+            if (event.target.id !== "copyNumberBtn") return;
+
+            try {
+
+                await navigator.clipboard.writeText(
+                    easypaisaNumber
+                );
+
+                showToast("Easypaisa number copied.");
+
+            } catch (error) {
+
+                showToast("Please copy it yourself: " + easypaisaNumber);
+
+            }
+
+        }
+    );
+
+
+
+    function updatePaymentMethod() {
+
+        const method =
+            paymentSelect.value;
+
+
+
+        /* =================================================
+           CASH ON DELIVERY
+        ================================================= */
+
+        if (method === "cod") {
+
+            paymentDetails.style.display =
+                "block";
+
+            paymentDetails.innerHTML = `
+
+                <div class="cod-message">
+
+                    <div class="payment-icon">
+
+                        <i class="fa-solid fa-truck"></i>
+
+                    </div>
+
+                    <h3>
+                        Cash on Delivery
+                    </h3>
+
+                    <p>
+                        Pay when your order is delivered
+                        to your doorstep.
+                    </p>
+
+                </div>
+
+            `;
+
+        }
+
+
+
+        /* =================================================
+           EASYPAISA
+        ================================================== */
+
+        else if (method === "easypaisa") {
+
+            paymentDetails.style.display =
+                "block";
+
+            paymentDetails.innerHTML = `
+
+                <div class="payment-icon">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                </div>
+
+                <h3>
+                    Easypaisa
+                </h3>
+
+                <p>
+                    Send your payment through Easypaisa
+                    and enter the transaction ID.
+                </p>
+
+
+                <div class="payment-info-box">
+
+                    <div>
+
+                        <span>
+                            Easypaisa Number
+                        </span>
+
+                        <strong>
+                            ${easypaisaNumber}
+                        </strong>
+
+                        <button
+                            type="button"
+                            class="copy-number"
+                            id="copyNumberBtn"
+                        >
+                            Copy
+                        </button>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Amount to Send
+                        </span>
+
+                        <strong>
+                            ${paymentTotal.textContent.trim()}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="payment-input">
+
+                    <label>
+                        Transaction ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="transactionId"
+                        placeholder="Enter Easypaisa transaction ID"
+                    >
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+
+
+    paymentSelect.addEventListener(
+        "change",
+        updatePaymentMethod
+    );
+
+
+    /* Use the method chosen on the cart page */
+
+    const savedPaymentMethod =
+        localStorage.getItem("selectedPaymentMethod");
+
+    if (
+        Array.from(paymentSelect.options).some(
+            option => option.value === savedPaymentMethod
+        )
+    ) {
+
+        paymentSelect.value =
+            savedPaymentMethod;
+
+    }
+
+
+    updatePaymentMethod();
+
+
+
+    /* =====================================================
+       LOCATION
+    ===================================================== */
+
+    const locationButton =
+        document.getElementById(
+            "getLocationBtn"
+        );
+
+    const locationInput =
+        document.getElementById(
+            "customerLocation"
+        );
+
+    const locationStatus =
+        document.getElementById(
+            "locationStatus"
+        );
+
+    const latitudeInput =
+        document.getElementById(
+            "latitude"
+        );
+
+    const longitudeInput =
+        document.getElementById(
+            "longitude"
+        );
+
+    const mapBox =
+        document.getElementById(
+            "customerMapBox"
+        );
+
+    const mapLink =
+        document.getElementById(
+            "mapLink"
+        );
+
+
+
+    /* =====================================================
+       MANUAL LOCATION TYPING
+    ===================================================== */
+
+    locationInput.addEventListener(
+        "input",
+        function () {
+
+            /*
+             If customer manually types a location,
+             remove old GPS coordinates.
+            */
+
+            latitudeInput.value = "";
+
+            longitudeInput.value = "";
+
+            mapBox.style.display =
+                "none";
+
+            if (
+                locationStatus.classList.contains(
+                    "success"
+                )
+            ) {
+
+                locationStatus.textContent =
+                    "";
+
+                locationStatus.className =
+                    "location-status";
+
+            }
+
+        }
+    );
+
+
+
+    /* =====================================================
+       GET CURRENT LOCATION
+    ===================================================== */
+
+    locationButton.addEventListener(
+        "click",
+        function () {
+
+
+            if (!navigator.geolocation) {
+
+                locationStatus.textContent =
+                    "Your browser does not support location.";
+
+                locationStatus.className =
+                    "location-status error";
+
+                return;
+
+            }
+
+
+
+            locationStatus.textContent =
+                "Getting your location...";
+
+            locationStatus.className =
+                "location-status";
+
+
+
+            navigator.geolocation.getCurrentPosition(
+
+                function (position) {
+
+
+                    const latitude =
+                        position.coords.latitude;
+
+                    const longitude =
+                        position.coords.longitude;
+
+
+
+                    latitudeInput.value =
+                        latitude;
+
+                    longitudeInput.value =
+                        longitude;
+
+
+
+                    /* GOOGLE MAP */
+
+                    const googleMapURL =
+                        `https://www.google.com/maps?q=${latitude},${longitude}`;
+
+
+                    mapLink.href =
+                        googleMapURL;
+
+
+                    mapBox.style.display =
+                        "block";
+
+
+
+                    /* LOCATION TEXT */
+
+                    locationInput.value =
+                        `Latitude: ${latitude.toFixed(6)}
+Longitude: ${longitude.toFixed(6)}`;
+
+
+
+                    locationStatus.textContent =
+                        "✓ Location detected successfully.";
+
+                    locationStatus.className =
+                        "location-status success";
+
+
+                },
+
+
+                function (error) {
+
+
+                    locationStatus.className =
+                        "location-status error";
+
+
+                    if (error.code === 1) {
+
+                        locationStatus.textContent =
+                            "Location permission denied. Please allow location access or type your location manually.";
+
+                    }
+
+
+                    else if (error.code === 2) {
+
+                        locationStatus.textContent =
+                            "Unable to detect your location. Please try again.";
+
+                    }
+
+
+                    else if (error.code === 3) {
+
+                        locationStatus.textContent =
+                            "Location request timed out. Please try again.";
+
+                    }
+
+
+                    else {
+
+                        locationStatus.textContent =
+                            "Something went wrong. Please type your location manually.";
+
+                    }
+
+                },
+
+
+                {
+
+                    enableHighAccuracy: true,
+
+                    timeout: 10000,
+
+                    maximumAge: 0
+
+                }
+
+            );
+
+        }
+
+    );
+
+
+
+    /* =====================================================
+       PLACE ORDER
+    ===================================================== */
+
+    const placeOrderButton =
+        document.getElementById(
+            "placeOrderBtn"
+        );
+
+
+
+    placeOrderButton.addEventListener(
+        "click",
+        function () {
+
+
+            const name =
+                document.getElementById(
+                    "customerName"
+                ).value.trim();
+
+
+            const phone =
+                document.getElementById(
+                    "customerPhone"
+                ).value.trim();
+
+
+            const address =
+                document.getElementById(
+                    "customerAddress"
+                ).value.trim();
+
+
+            const location =
+                locationInput.value.trim();
+
+
+            const paymentMethod =
+                paymentSelect.value;
+
+
+
+            /* =================================================
+               VALIDATION
+            ================================================== */
+
+            if (!name) {
+
+                showToast(
+                    "Please enter your full name."
+                );
+
+                return;
+
+            }
+
+
+
+            if (!phone) {
+
+                showToast(
+                    "Please enter your phone number."
+                );
+
+                return;
+
+            }
+
+
+
+            if (!address) {
+
+                showToast(
+                    "Please enter your delivery address."
+                );
+
+                return;
+
+            }
+
+
+
+            if (!location) {
+
+                showToast(
+                    "Please enter your delivery location or use the location button."
+                );
+
+                locationInput.focus();
+
+                return;
+
+            }
+
+
+
+            if (cart.length === 0) {
+
+                showToast(
+                    "Your cart is empty."
+                );
+
+                window.location.href =
+                    "collection.html";
+
+                return;
+
+            }
+
+
+
+            /* =================================================
+               TRANSACTION ID
+            ================================================== */
+
+            let transactionId = "";
+
+
+
+            if (paymentMethod !== "cod") {
+
+                const transactionInput =
+                    document.getElementById(
+                        "transactionId"
+                    );
+
+
+                if (transactionInput) {
+
+                    transactionId =
+                        transactionInput.value.trim();
+
+                }
+
+
+                if (!transactionId) {
+
+                    showToast(
+                        "Please enter your transaction ID."
+                    );
+
+                    return;
+
+                }
+
+            }
+
+
+
+            /* =================================================
+               CALCULATE TOTAL SAFELY
+            ================================================== */
+
+            let subtotal = 0;
+
+
+
+            cart.forEach(function (item) {
+
+                const price =
+                    getSafePrice(item.price);
+
+                const quantity =
+                    getSafeQuantity(item.quantity);
+
+                subtotal +=
+                    price * quantity;
+
+            });
+
+
+
+            const delivery =
+                subtotal > 0 ? 200 : 0;
+
+
+            const total =
+                subtotal + delivery;
+
+
+
+            /* =================================================
+               SAVE ORDER
+            ================================================= */
+
+            const orderData = {
+
+                name: name,
+
+                phone: phone,
+
+                address: address,
+
+                location: location,
+
+                latitude:
+                    latitudeInput.value,
+
+                longitude:
+                    longitudeInput.value,
+
+                paymentMethod:
+                    paymentMethod,
+
+                transactionId:
+                    transactionId,
+
+                cart:
+                    cart,
+
+                subtotal:
+                    subtotal,
+
+                delivery:
+                    delivery,
+
+                total:
+                    total,
+
+                date:
+                    new Date().toLocaleString()
+
+            };
+
+
+
+            /* =================================================
+               WHATSAPP MESSAGE
+            ================================================== */
+
+            /* YOUR WHATSAPP NUMBER */
+
+            const whatsappNumber =
+                "923332405510";
+
+
+            const productLines =
+                cart.map(function (item) {
+
+                    const itemTotal =
+                        getSafePrice(item.price) *
+                        getSafeQuantity(item.quantity);
+
+                    return `- ${item.name} x ${item.quantity} = Rs. ${itemTotal.toLocaleString()}`;
+
+                });
+
+
+            const messageLines = [
+
+                "♡ Love Plush - New Order",
+                "",
+                `Name: ${name}`,
+                `Phone: ${phone}`,
+                `Address: ${address}`,
+                `Location: ${location}`
+
+            ];
+
+
+            if (orderData.latitude && orderData.longitude) {
+
+                messageLines.push(
+                    `Map: https://www.google.com/maps?q=${orderData.latitude},${orderData.longitude}`
+                );
+
+            }
+
+
+            messageLines.push(
+
+                "",
+                "Products:",
+                ...productLines,
+                "",
+                `Subtotal: Rs. ${subtotal.toLocaleString()}`,
+                `Delivery: Rs. ${delivery.toLocaleString()}`,
+                `Total: Rs. ${total.toLocaleString()}`,
+                "",
+                `Payment: ${paymentSelect.selectedOptions[0].textContent.trim()}`
+
+            );
+
+
+            if (transactionId) {
+
+                messageLines.push(
+                    `Transaction ID: ${transactionId}`
+                );
+
+            }
+
+
+            orderData.whatsappURL =
+                `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                    messageLines.join("\n")
+                )}`;
+
+
+
+            localStorage.setItem(
+                "lastOrder",
+                JSON.stringify(orderData)
+            );
+
+
+
+            localStorage.setItem(
+                "orderTotal",
+                total
+            );
+
+
+
+            /* =================================================
+               EMPTY THE CART
+            ================================================== */
+
+            localStorage.removeItem("cart");
+
+            localStorage.removeItem("paymentSummary");
+
+            localStorage.removeItem("selectedPaymentMethod");
+
+
+
+            /* =================================================
+               OPEN WHATSAPP
+            ================================================== */
+
+            window.open(
+                orderData.whatsappURL,
+                "_blank"
+            );
+
+
+
+            /* =================================================
+               REDIRECT
+            ================================================== */
+
+            window.location.href =
+                "order-success.html";
+
+        }
+
+    );
+
+});
+
+</script>
+
+
+</body>
+
+</html>

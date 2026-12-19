@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Plush | Order</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700&display=swap">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="180x180">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-heart"></i>
+            Love Plush
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="collection.html">Collection</a>
+            <a href="story.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <a class="cart-btn" href="cart.html" aria-label="Shopping cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ORDER SUCCESS -->
+    <main>
+        <section class="page-header">
+            <p>♡ Thank you</p>
+            <h1>One Last <span>Step</span></h1>
+            <p id="successMessage">
+                Press send in WhatsApp so we receive your order.
+                If WhatsApp did not open, use the button below.
+            </p>
+        </section>
+
+        <section class="cart-page" id="orderDetails">
+            <div class="cart-summary" style="position: static; max-width: 550px; margin: 0 auto;">
+                <h2>Your Order</h2>
+
+                <div id="successItems"></div>
+
+                <hr class="summary-divider">
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <strong id="successDelivery"></strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total</span>
+                    <strong id="successTotal"></strong>
+                </div>
+
+                <a id="whatsappLink" class="btn" style="width: 100%;" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    Send Order on WhatsApp
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-columns">
+            <div>
+                <h2>Love Plush</h2>
+                <p>Handmade with love, one stitch at a time.</p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="collection.html">Collection</a>
+                <a href="story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <a href="https://wa.me/923332405510" target="_blank" rel="noopener noreferrer">WhatsApp: 0333 2405510</a>
+                <a href="mailto:hamnafareed827@gmail.com">hamnafareed827@gmail.com</a>
+            </div>
+        </div>
+
+        <p class="footer-bottom">© 2026 Love Plush. All rights reserved.</p>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/923332405510" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="ui.js"></script>
+
+    <script src="script.js"></script>
+
+    <script>
+        (function () {
+
+            const order =
+                JSON.parse(localStorage.getItem("lastOrder"));
+
+            if (!order || !order.whatsappURL) {
+
+                document.querySelector(".page-header h1").textContent =
+                    "No order found";
+
+                document.getElementById("successMessage").textContent =
+                    "Add something cute to your cart first!";
+
+                document.getElementById("orderDetails").style.display =
+                    "none";
+
+                return;
+
+            }
+
+            const rupees = amount =>
+                "Rs. " + Number(amount).toLocaleString();
+
+            order.cart.forEach(item => {
+
+                const row = document.createElement("div");
+                row.className = "summary-row";
+
+                const name = document.createElement("span");
+                name.textContent = item.name + " × " + item.quantity;
+
+                const price = document.createElement("strong");
+                price.textContent = rupees(
+                    String(item.price).replace(/[^\d]/g, "") * item.quantity
+                );
+
+                row.append(name, price);
+                document.getElementById("successItems").append(row);
+
+            });
+
+            document.getElementById("successDelivery").textContent =
+                rupees(order.delivery);
+
+            document.getElementById("successTotal").textContent =
+                rupees(order.total);
+
+            document.getElementById("whatsappLink").href =
+                order.whatsappURL;
+
+        })();
+    </script>
+</body>
+</html>

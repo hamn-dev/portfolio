@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Plush | Contact</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700&display=swap">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="180x180">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-heart"></i>
+            Love Plush
+        </a>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="categories.html">Categories</a>
+            <a href="collection.html">Collection</a>
+            <a href="story.html">Our Story</a>
+            <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+
+        <div class="nav-icons">
+            <a class="cart-btn" href="cart.html" aria-label="Shopping cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cartCount">0</span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- CONTACT -->
+    <main>
+        <section class="page-header">
+            <p>♡ We'd love to hear from you</p>
+            <h1>Let's <span>Talk</span></h1>
+            <p>Have a question, custom idea or just want to say hi?</p>
+        </section>
+
+        <section class="contact-section">
+
+            <!-- CONTACT INFO -->
+            <div class="contact-info" id="contact-info">
+                <h2>Say hello ♡</h2>
+
+                <p>
+                    Whether you want to order something cute, request a custom creation
+                    or simply have a question, we're here for you.
+                </p>
+
+                <div class="contact-item">
+                    <span><i class="fa-solid fa-envelope"></i></span>
+                    <div>
+                        <h3>Email</h3>
+                        <p>hamnafareed827@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span><i class="fa-brands fa-whatsapp"></i></span>
+                    <div>
+                        <h3>Phone</h3>
+                        <p>+92 3332405510</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span><i class="fa-solid fa-location-dot"></i></span>
+                    <div>
+                        <h3>Location</h3>
+                        <p>Pakistan</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTACT FORM -->
+            <div class="contact-form">
+                <h2 class="message-heading">
+                    Send us a message
+                    <img src="./images/yarn.png" alt="Yarn" class="heading-yarn">
+                </h2>
+
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="What is this about?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Tell us what you're thinking..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Send Message ♡</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CUSTOM ORDER -->
+        <section class="contact-cta">
+            <p>Have a special idea?</p>
+
+            <h2>
+                Dream it.
+                <span>We'll crochet it. ♡</span>
+            </h2>
+
+            <p>
+                Tell us about your dream crochet creation and let's make it happen.
+            </p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-columns">
+            <div>
+                <h2>Love Plush</h2>
+                <p>Handmade with love, one stitch at a time.</p>
+            </div>
+
+            <div>
+                <h3>Explore</h3>
+                <a href="index.html">Home</a>
+                <a href="categories.html">Categories</a>
+                <a href="collection.html">Collection</a>
+                <a href="story.html">Our Story</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <a href="https://wa.me/923332405510" target="_blank" rel="noopener noreferrer">WhatsApp: 0333 2405510</a>
+                <a href="mailto:hamnafareed827@gmail.com">hamnafareed827@gmail.com</a>
+            </div>
+        </div>
+
+        <p class="footer-bottom">© 2026 Love Plush. All rights reserved.</p>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/923332405510" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script src="ui.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
