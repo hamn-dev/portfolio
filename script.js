@@ -24,6 +24,37 @@ if (menuToggle && sidebar) {
 }
 
 
+// PHONE MENU
+
+const navBtn = document.getElementById("nav-btn");
+const navLinks = document.getElementById("nav-links");
+
+function setMenu(open) {
+
+    navLinks.classList.toggle("open", open);
+    navBtn.setAttribute("aria-expanded", open);
+    navBtn.querySelector("i").className = open ? "fa-solid fa-xmark" : "fa-solid fa-bars";
+
+}
+
+navBtn.addEventListener("click", function () {
+    setMenu(!navLinks.classList.contains("open"));
+});
+
+// Close after choosing a link, or clicking outside the menu
+document.addEventListener("click", function (e) {
+    if (e.target.closest(".nav-links a") || !e.target.closest(".navbar")) {
+        setMenu(false);
+    }
+});
+
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+        setMenu(false);
+    }
+});
+
+
 // CONTACT ME
 
 function openWhatsApp() {
