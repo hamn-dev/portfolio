@@ -114,7 +114,7 @@
 
     const thread = document.createElement("div");
     thread.className = "scroll-thread";
-    thread.innerHTML = '<img src="./images/yarn.png" alt="">';
+    thread.innerHTML = '<img src="./images/yarn.webp" alt="">';
     document.querySelector(".navbar").append(thread);
 
     let waiting = false;
