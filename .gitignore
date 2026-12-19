@@ -1,0 +1,4 @@
+# CV has CNIC numbers, do not upload it
+*.pdf
+old-design-backup/
+new-design-backup/

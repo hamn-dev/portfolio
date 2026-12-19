@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio</title>
+<link rel="stylesheet" href="style.css" />
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+/>
+</head>
+<div>
+<!-- <div class="logo" id="menu-toggle">
+    <h2>HF<span>.</span></h2>
+</div> -->
+<!-- Sidebar Start -->
+<!-- <div class="sidebar" id="sidebar"> -->
+    <!-- Logo -->
+    <!-- Sidebar Menu -->
+    <!-- <div class="menu">
+    <a href="#home" class="active">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+    </a>
+    <a href="#about">
+        <i class="fa-regular fa-user"></i>
+        <span>About</span>
+    </a>
+    <a href="#skills">
+        <i class="fa-solid fa-code"></i>
+        <span>Skills</span>
+    </a>
+    <a href="#project">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Projects</span>
+    </a>
+    <a href="#services">
+        <i class="fa-solid fa-table-cells"></i>
+        <span>Services</span>
+    </a>
+    <a href="#contact">
+        <i class="fa-regular fa-envelope"></i>
+        <span>Contact</span>
+    </a> -->
+    <!-- </div> -->
+    <!-- Social Icons -->
+    <!-- <div class="social">
+    <a href="https://www.linkedin.com/in/hamna-fareed-30abb9323/" target="_blank">
+        <i class="fa-brands fa-linkedin-in"></i>
+    </a>
+    <a href="https://github.com/hamn-dev" target="_blank" >
+        <i class="fa-brands fa-github"></i>
+    </a>
+    </div>
+</div> -->
+<!-- Sidebar End -->
+<!--  Navbar Start -->
+<nav class="navbar">
+    <!-- Navbar Logo -->
+    <div class="nav-logo">
+    <h2>𝐻𝒶𝓂𝓃𝒶<span>.</span></h2>
+    </div>
+    <!-- Navigation Links -->
+    <ul class="nav-links">
+    <li><a href="#home" class="active-nav">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#project">Projects</a></li>
+    <li><a href="#service">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    </ul>
+    <!-- CTA Button -->
+    <button class="talk-btn" onclick="openWhatsApp()">
+    Let's Talk
+    <i class="fa-regular fa-paper-plane"></i>
+    </button>
+</nav>
+<!-- Navbar End -->
+<!--   Hero Section Start -->
+<section class="hero">
+    <!-- Intro Text -->
+    <p class="intro" id="home">𝐻𝑒𝓁𝓁𝑜, 𝐼'𝓂</p>
+    <img src="./images/heart image.png" alt="">
+    <!-- Name -->
+    <h1>
+    Hamna <br />
+    <span>Fareed</span>
+    </h1>
+    <!-- Job Title -->
+    <div class="title-tag">
+    <span>Frontend Developer | Software Engineering Student</span>
+    </div>
+    <!-- Short Description -->
+    <p class="hero-text">
+    I'm a Frontend Developer who creates simple, responsive, and user-friendly websites using HTML, CSS, and JavaScript.
+    </p>
+    <!-- Hero Buttons -->
+    <div class="hero-btn">
+    <button class="work-btn"  onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });" >
+        View My Work
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    <!-- CV button: remove this comment after adding a CV without CNIC numbers
+    <button class="cv-btn">
+<a href="./Hamna-Fareed CV.pdf" download="Hamna-Fareed CV.pdf">
+    Download CV
+    <i class="fa-solid fa-download"></i>
+</a>
+</button>
+    -->
+    </div>
+</section>
+<!-- Hero Section End -->
+<!--  Hero Right Image Section -->
+<div class="hero-right">
+    <!-- Main Image -->
+    <img src="./images/laptop7.png" alt="Workspace" />
+    <!-- Decorative Dots -->
+    <div class="dots">
+    <span></span><span></span><span></span><span></span> <span></span
+    ><span></span><span></span><span></span> <span></span><span></span
+    ><span></span><span></span>
+    </div>
+</div>
+<!-- Hero Right End -->
+<!--  Decorative Arrow -->
+<div class="arrow">
+    <img src="./images/arrow.png" alt="Arrow Decoration" />
+</div>
+</div>
+<!-- ⭐ About Section Start -->
+
+    <section class="about" id="about">
+    <div class="about-image">
+        <img src="./images/green abaya.png" alt="Hamna">
+</div>
+    <div class="about-content" id="about">
+    <span class="about-title">About Me</span>
+        <img src="./images/heart image.png" alt="">
+
+    <div class="Me">
+        <h2>
+        I'm <span>Frontend Developer</span>, <br>
+        who loves turning ideas into <br>  <span class="next">beautiful websites.</span>
+    </h2> 
+    </div>
+    <p class="para">
+        I'm a Software Engineering student who enjoys <br> creating  responsive
+        and user-friendly websites. <br> I like learning new  technologies and
+        improving <br> my frontend development skills through different projects.
+    </p>
+
+    <div class="about-button" >
+        <button class="contact-btn" onclick="openWhatsApp()">
+            Contact Me
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+</div>
+
+<div class="about-highlights">
+<!-- Creative Mind -->
+<div class="highlight-card">
+<div class="highlight-icon">
+    <i class="fa-regular fa-lightbulb"></i>
+</div>
+<div class="highlight-text">
+    <h3>Creative Mind</h3>
+    <p>
+        Finding simple ideas and turning them
+        into unique designs.
+    </p>
+</div>
+</div>
+<!-- Build & Learn -->
+<div class="highlight-card">
+<div class="highlight-icon">
+    <i class="fa-solid fa-code"></i>
+</div>
+<div class="highlight-text">
+    <h3>Build & Learn</h3>
+    <p>
+        Learning through practice, projects and
+        new challenges.
+    </p>
+</div>
+</div>
+<!-- Design with Purpose -->
+<div class="highlight-card">
+<div class="highlight-icon">
+    <i class="fa-regular fa-heart"></i>
+</div>
+<div class="highlight-text">
+    <h3>Design with Purpose</h3>
+    <p>
+        Creating interfaces that feel simple,
+        useful and enjoyable.
+    </p>
+</div>
+</div>
+</div>
+</div>
+</div> 
+</section> 
+<!-- skills -->
+<section class="skills-section">
+<!-- Skills Intro -->
+<div class="skills-intro">
+    <div class="skills-heading">
+        <div class="section-title" id="skills">
+            <span>My Skills</span>
+            <i class="fa-regular fa-heart"></i>
+        </div>
+        <h1>Skills That Bring <br>Ideas <span>To Life</span></h1>
+        <p>I combine technical knowledge with creativity to<br>build modern, responsive and user-friendly websites.</p>
+    </div>
+    <!-- Right Illustration -->
+    <div class="skills-image">
+        <img src="./images/laptop2.png" alt="Skills Illustration">
+    </div>
+</div>
+<!-- SKILLS CARDS -->
+<div class="skills-content">
+    <!-- Technical Skills -->
+    <div class="technical-card">
+        <div class="card-heading">
+            <h2>Technical <span>Skills</span></h2>
+            <i class="fa-solid fa-leaf"></i>
+        </div>
+        <!-- HTML -->
+        <div class="skill-row">
+            <div class="skill-icon html">
+                <i class="fa-brands fa-html5"></i>
+            </div>
+            <div class="skill-name">
+                HTML
+            </div>
+            <div class="progress-box">
+                <div class="progress html-progress"></div>
+            </div>
+            <span class="percentage">95%</span>
+        </div>
+        <!-- CSS -->
+        <div class="skill-row">
+            <div class="skill-icon css">
+                <i class="fa-brands fa-css3-alt"></i>
+            </div>
+            <div class="skill-name">
+                CSS
+            </div>
+            <div class="progress-box">
+                <div class="progress css-progress"></div>
+            </div>
+            <span class="percentage">90%</span>
+        </div>
+        <!-- JavaScript -->
+        <div class="skill-row">
+            <div class="skill-icon javascript">
+                <i class="fa-brands fa-js"></i>
+            </div>
+            <div class="skill-name">
+                JavaScript
+            </div>
+            <div class="progress-box">
+                <div class="progress js-progress"></div>
+            </div>
+            <span class="percentage">75%</span>
+        </div>
+        <!-- Bootstrap -->
+        <div class="skill-row">
+            <div class="skill-icon bootstrap">
+                <i class="fa-brands fa-bootstrap"></i>
+            </div>
+            <div class="skill-name">
+                Bootstrap
+            </div>
+            <div class="progress-box">
+                <div class="progress bootstrap-progress"></div>
+            </div>
+            <span class="percentage">0%</span>
+        </div>
+        <!-- Tailwind -->
+        <div class="skill-row">
+            <div class="skill-icon tailwind">
+                <span>〽</span>
+            </div>
+            <div class="skill-name">
+                Tailwind CSS
+            </div>
+            <div class="progress-box">
+                <div class="progress tailwind-progress"></div>
+            </div>
+            <span class="percentage">0%</span>
+        </div>
+
+    </div>
+    <!--  TOOLS  -->
+    <div class="right-skills">
+        <div class="tools-card">
+            <div class="card-heading">
+                <h2>Tools <span>& Technologies</span></h2>
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="tools-list">
+                <!-- VS Code -->
+                <div class="tool">
+                    <div class="tool-icon vscode">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <p>VS Code</p>
+                </div>
+                <!-- Figma -->
+                <div class="tool">
+                    <div class="tool-icon figma">
+                        <i class="fa-brands fa-figma"></i>
+                    </div>
+                    <p>Figma</p>
+                </div>
+                <!-- Canva -->
+                <div class="tool"> 
+                    <div class="tool-icon canva"> 
+                        <!-- <i class="fa-solid fa-pen-nib"></i>  -->
+                            <i class="fa-solid fa-palette"></i>
+                    </div> <p>Canva</p> 
+                </div>
+                <!-- GitHub -->
+                <div class="tool">
+                    <div class="tool-icon github">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <p>GitHub</p>
+                </div>
+                <!-- Chrome -->
+                <div class="tool">
+                    <div class="tool-icon chrome">
+                        <i class="fa-brands fa-chrome"></i>
+                    </div>
+                    <p>Chrome</p>
+                </div>
+            </div>
+        </div>
+        <!--  SOFT SKILLS  -->
+        <div class="soft-card">
+            <div class="card-heading">
+                <h2> Soft <span>Skills</span></h2>
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+            <div class="soft-skills">
+                <div class="soft-item">
+                    <i class="fa-regular fa-lightbulb"></i>
+                    <span>Problem Solving</span>
+                </div>
+                <div class="soft-item">
+                    <i class="fa-regular fa-comment-dots"></i>
+                    <span>Communication</span>
+                </div>
+                <div class="soft-item">
+                    <i class="fa-regular fa-clock"></i>
+                    <span>Time Management</span>
+                </div>
+                <div class="soft-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Teamwork</span>
+                </div>
+                <div class="soft-item creativity">
+                    <i class="fa-solid fa-pen"></i>
+                    <span>Creativity</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<!--  BOTTOM QUOTE  -->
+<div class="skills-quote">
+    <i class="fa-solid fa-quote-left"></i>
+    <p> I’m always learning and improving to create betterdigital experiences.</p>
+    <i class="fa-solid fa-quote-right"></i>
+    <i class="fa-regular fa-heart quote-heart"></i>
+</div>
+</section>
+<!-- Project section  -->
+<section class="projects-section" id="projects">
+<!-- Projects Heading -->
+<div class="projects-heading">
+<div class="heading-text">
+    <div class="section-title" id="project">
+        <span>My Projects</span>
+        <i class="fa-regular fa-heart"></i>
+    </div>
+    <h1>Projects That <br>Make An <span>Impact</span></h1>
+    <p>
+        Here are some of the projects I've worked on.<br>
+        Each project is built with passion, creativity and attention to detail.
+    </p>
+</div>
+<div class="project-illustration">
+    <img src="images/image.png" alt="Project Laptop">
+</div>
+</div>
+
+</div>
+<!--  Buttons -->
+<div class="project-btn">
+    <button class="active">All Projects</button>
+    <button>Frontend</button>
+</div>
+<!-- Project Cards -->
+    <!-- card1 -->
+    <!-- Hospital Dashboard Card -->
+    <div class="containere">
+<div class="project-card">
+<div class="project-image">
+    <span class="project-tag">Frontend</span>
+    <div class="image">
+        <img src="./images/hospital-dashboard-new.png"
+                alt="Hospital Dashboard">
+    </div>
+    <button class="open-project"
+        onclick="window.open('https://hamn-dev.github.io/Hospital-Dashboard/', '_blank')">
+        ↗
+    </button>
+</div>
+<div class="project-info">
+    <h2>Hospital Dashboard</h2>
+    <p>
+        A small hospital website to manage appointments,
+        doctors, patients and bills, with search
+        and a calendar.
+    </p>
+    <div class="project-bottom">
+        <div class="technologies">
+            <!-- HTML -->
+            <span>
+                <i class="fa-brands fa-html5"></i>
+                HTML
+            </span>
+            <!-- CSS -->
+            <span>
+                <i class="fa-brands fa-css3-alt"></i>
+                CSS
+            </span>
+            <!-- JavaScript -->
+            <span>
+                <i class="fa-brands fa-js"></i>
+                JS
+            </span>
+        </div>
+        <a href="https://hamn-dev.github.io/Hospital-Dashboard/"
+            target="_blank">
+            View Project →
+        </a>
+    </div>
+</div>
+</div>
+<!-- SECOND CARD - FOOD WEBSITE -->
+<div class="project-card">
+<div class="project-image food">
+    <span class="project-tag">Frontend</span>
+    <div class="image">
+        <img src="./images/food page.png"
+                alt="Food Landing Page">
+    </div>
+    <button class="open-project"
+        onclick="window.open('https://hamn-dev.github.io/Food-landing-page/', '_blank')">
+        ↗
+    </button>
+</div>
+<div class="project-info">
+    <h2>Food Landing Page</h2>
+    <p>
+        A modern food landing page with a clean layout,
+        attractive food visuals and a simple user-friendly design.
+    </p>
+    <div class="project-bottom">
+        <div class="technologies">
+            <span>
+                <i class="fa-brands fa-html5"></i>
+                HTML
+            </span>
+            <span>
+                <i class="fa-brands fa-css3-alt"></i>
+                CSS
+            </span>
+        </div>
+        <a href="https://hamn-dev.github.io/Food-landing-page/"
+            target="_blank">
+            View Project →
+        </a>
+    </div>
+</div>
+</div>
+<!-- SECOND CARD - PODCAST WEBSITE  -->
+<div class="project-card">
+    <div class="project-image podcast">
+<span class="project-tag">Frontend</span>
+<div class="image">
+    <img src="./images/podcast.img.png" alt="Podcast Landing Page">
+</div>
+<button class="open-project"
+    onclick="window.open('https://hamn-dev.github.io/Podcast-landing-page/', '_blank')">
+    ↗
+</button>
+</div> 
+<div class="project-info">
+<h2>Podcast Landing Page</h2>
+<p> A modern podcast landing page with a clean layout, attractive design and a simple user-friendly interface.</p>
+<div class="project-bottom">
+    <div class="technologies">
+        <span><i class="fa-brands fa-html5"></i>
+            HTML
+        </span>
+        <span>
+            <i class="fa-brands fa-css3-alt"></i>
+            CSS
+        </span>
+    </div>
+    <a href="https://hamn-dev.github.io/Podcast-landing-page/"
+        target="_blank">
+        View Project →
+    </a>
+</div>
+</div>
+</div>
+</div>
+<!-- contact -->
+<section class="contact-section">
+<!--  CONTACT HERO -->
+<div class="contact-hero">
+    <div class="contact-hero-text">
+        <span class="contact-small-title" id="contact">
+            Get In Touch <span>♡</span>
+        </span>
+        <h1>Let’s <span class="connect">Connect!</span> <br><span class="learn">& Learn <span class="together">Together</span>   </span></h1>
+        <p>
+            Have a question, want to share an idea, or just want to say hello?
+            <br>
+            I’d love to hear from you and connect with you.
+        </p>
+    </div>
+    <div class="contact-hero-image">
+        <img src="./images/contact image.png" alt="Contact">
+    </div>
+</div>
+<!--  CONTACT CONTENT -->
+<div class="contact-content">
+<!-- CONTACT INFORMATION -->
+    <div class="contact-info">
+        <h2>Contact <span>Information</span></h2>
+        <!-- Location -->
+        <div class="info-item">
+            <div class="info-icon">
+                    <a href="https://maps.app.goo.gl/RQ5gA1wKTeLvzHWN8" target="_blank" class="info-icon">
+    <!-- <i class="fa-solid fa-location-dot"></i></a> -->
+                <i class="fa-solid fa-location-dot"></i></a>
+            </div>
+            <div>
+                <h4>Location</h4>
+                <p>Kohat,Pakistan</p>
+            </div>
+        </div>
+        <!-- Email -->
+        <div class="info-item">
+            <div class="info-icon">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hamnafareed827@gmail.com"
+                target="_blank" class="info-icon">
+                <i class="fa-regular fa-envelope"></i></a>
+            </div>
+            <div>
+                <h4>Email</h4>
+                <p>hamnafareed827@gmail.com</p>
+            </div>
+        </div>
+        <!-- Availability -->
+        <div class="info-item">
+            <div class="info-icon">
+                <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+                <h4>Work Style</h4>
+                <p>Remote & Flexible</p>
+            </div>
+        </div>
+        <!-- Focus -->
+        <div class="info-item">
+            <div class="info-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <div>
+                <h4>Specialization</h4>
+                <p>Frontend Development</p>
+            </div>
+        </div>
+    </div>
+    <!--  MESSAGE FORM -->
+    <div class="contact-form">
+        <h2>
+            Send Me a <span>Message</span>
+        </h2>
+        <p class="form-subtitle">
+            Have something to say? Feel free to message me 🌿
+        </p>
+        <form id="contactForm">
+            <!-- Name + Email -->
+            <div class="form-row">
+                <div class="input-box">
+                    <i class="fa-regular fa-user"></i>
+                    <input
+                        type="text" id="name"
+                        placeholder="Your Name">
+                </div>
+                <div class="input-box">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input
+                        type="email" id="email"
+                        placeholder="Your Email">
+                </div>
+            </div>
+            <!-- Subject -->
+            <div class="input-box">
+                <i class="fa-solid fa-pen"></i>
+                <input
+                    type="text" id="subject"
+                    placeholder="Subject">
+            </div>
+            <!-- Message -->
+            <div class="input-box textarea-box">
+                <i class="fa-regular fa-message"></i>
+                <textarea id="message"
+                    placeholder="Write your message..."></textarea>
+            </div>
+            <!-- Button -->
+            <div class="form-bottom">
+                <button type="submit">
+                    Send Message
+                    <i class="fa-regular fa-paper-plane"></i>
+                </button>
+                <span class="form-note">
+                    Thank you for reaching out ♡
+                </span>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- BOTTOM CONNECT SECTION -->
+<div class="contact-bottom">
+    <!-- Small Plant Image -->
+    <div class="bottom-image">
+        <img
+            src="./images/small plant.png"
+            alt="Small Plant">
+    </div>
+
+<footer class="footer">
+<div class="footer-content">
+    <div class="footer-text">
+        <h3>  Let's Connect & <span>Share Ideas</span></h3>
+        <p>
+            I’m always happy to connect, learn new things
+            and talk about web development.
+        </p>
+    </div>
+    <div class="footer-social">
+        <a href="https://www.linkedin.com/in/hamna-fareed-30abb9323/"
+            target="_blank">
+            <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://github.com/hamn-dev"
+            target="_blank">
+            <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hamnafareed827@gmail.com">
+            <i class="fa-regular fa-envelope"></i>
+        </a>
+    </div>
+</div>
+<div class="footer-bottom">
+    <p>
+        © 2026 <span>Hamna Fareed</span>. All Rights Reserved.
+    </p>
+    <p>
+        Designed & Developed with ♥ by <span>Hamna Fareed</span>
+    </p>
+</div>
+</footer>
+</div>
+</section>
+</section>
+<!-- Main Container End -->
+<script src="script.js"></script>
+</body>
+</html>
