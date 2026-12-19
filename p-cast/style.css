@@ -1,0 +1,1324 @@
+/* =========================================================
+   P-CAST
+   1. Basics   2. Header   3. Hero   4. Sections
+   5. Songs    6. Episodes 7. Creators and About
+   8. Player   9. Animations   10. Tablet and phone
+========================================================= */
+
+/* 1. BASICS */
+:root {
+    --bg: #FAF5F3;
+    --white: #FFFFFF;
+    --rose-50: #FDF7F7;
+    --rose-100: #FAF0F2;
+    --rose-200: #F3DBE1;
+    --rose-300: #E4BAC5;
+    --rose-500: #B85B74;
+    --rose-600: #8B4255;
+    --rose-700: #6E3242;
+    --dark: #2A1E24;
+    --text: #66575E;
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Plus Jakarta Sans", Arial, sans-serif;
+    --shadow: 0 18px 40px -18px rgba(42, 30, 36, .22);
+    --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: var(--sans);
+    color: var(--dark);
+    background: var(--bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-bottom: 96px;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 3px solid var(--rose-500);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(1216px, 100% - 64px);
+    margin: 0 auto;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--serif);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 em,
+h2 em {
+    font-weight: 400;
+    color: var(--rose-600);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 26px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: .3s var(--ease);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn-main {
+    background: var(--rose-600);
+    color: white;
+    box-shadow: 0 10px 22px -10px rgba(139, 66, 85, .7);
+}
+
+.btn-main:hover {
+    background: var(--rose-700);
+}
+
+.btn-light {
+    background: white;
+    border: 1px solid var(--rose-200);
+}
+
+.btn-light:hover {
+    border-color: var(--rose-300);
+    background: var(--rose-50);
+}
+
+/* Round play button, used on every card */
+.play {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--rose-600);
+    color: white;
+    font-size: 15px;
+    transition: .3s var(--ease);
+}
+
+.play:hover {
+    background: var(--rose-700);
+    transform: scale(1.1);
+}
+
+.play .fa-play {
+    margin-left: 3px;
+}
+
+/* Small moving bars that show what is playing */
+.bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+}
+
+.bars span {
+    width: 3px;
+    height: 100%;
+    border-radius: 3px;
+    background: currentColor;
+    transform: scaleY(.25);
+    transform-origin: bottom;
+}
+
+/* 2. HEADER */
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 245, 243, .92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rose-200);
+}
+
+.notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 48px;
+    background: var(--rose-600);
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    position: relative;
+}
+
+.notice[hidden] {
+    display: none;
+}
+
+.notice button {
+    position: absolute;
+    right: 8px;
+    width: 36px;
+    height: 32px;
+    opacity: .8;
+}
+
+.notice button:hover {
+    opacity: 1;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 76px;
+}
+
+.logo {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--rose-500);
+}
+
+.links {
+    display: flex;
+    gap: 32px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.links a {
+    position: relative;
+    padding: 6px 0;
+    color: var(--text);
+    transition: color .3s;
+}
+
+.links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--rose-500);
+    transform: scaleX(0);
+    transition: transform .35s var(--ease);
+}
+
+.links a:hover,
+.links a.active {
+    color: var(--rose-600);
+}
+
+.links a:hover::after,
+.links a.active::after {
+    transform: scaleX(1);
+}
+
+.nav-right {
+    display: none;
+}
+
+.search {
+    position: relative;
+    width: 240px;
+}
+
+.search i {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--rose-500);
+}
+
+.search input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1px solid var(--rose-200);
+    border-radius: 50px;
+    background: white;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.search input:focus {
+    outline: none;
+    border-color: var(--rose-500);
+    box-shadow: 0 0 0 4px rgba(184, 91, 116, .14);
+}
+
+.menu-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--rose-200);
+    color: var(--rose-700);
+    font-size: 18px;
+}
+
+/* 3. HERO */
+.hero {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 64px;
+    padding: 64px 0 72px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.13;
+    letter-spacing: -.01em;
+}
+
+.hero-text > p {
+    max-width: 540px;
+    margin: 22px 0 30px;
+    font-size: 18px;
+    color: var(--text);
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.listeners {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 38px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.listeners strong {
+    display: block;
+    color: var(--dark);
+}
+
+.faces {
+    display: flex;
+}
+
+.faces img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg);
+}
+
+.faces img + img {
+    margin-left: -12px;
+}
+
+.hero-art {
+    position: relative;
+    padding-right: 70px;
+}
+
+.hero-photo {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+}
+
+.hero-photo > img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease);
+}
+
+.hero-photo:hover > img {
+    transform: scale(1.04);
+}
+
+/* Record that turns while a song is playing */
+.record {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    top: 56px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, var(--bg) 0 3%, transparent 3.5%),
+        radial-gradient(circle, var(--rose-500) 0 17%, transparent 17.5%),
+        conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, .16) 12%, transparent 17% 50%, rgba(255, 255, 255, .16) 62%, transparent 67%),
+        repeating-radial-gradient(circle, #2A1E24 0 3px, #3A2C33 3px 5px);
+    box-shadow: var(--shadow);
+    animation: turn 5s linear infinite paused;
+}
+
+.playing .record {
+    animation-play-state: running;
+}
+
+.notes i {
+    position: absolute;
+    z-index: 3;
+    right: 34px;
+    top: 80px;
+    color: var(--rose-500);
+    font-size: 20px;
+    opacity: 0;
+}
+
+.now {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .94);
+}
+
+.now-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.now-info strong {
+    display: block;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Sound wave of the track. The top copy fills up with the song */
+.wave {
+    position: relative;
+    height: 26px;
+    color: var(--rose-300);
+}
+
+.wave svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+}
+
+.wave .filled {
+    color: var(--rose-500);
+    clip-path: inset(0 100% 0 0);
+}
+
+/* Moving line of topics */
+.topics {
+    overflow: hidden;
+    border-block: 1px solid var(--rose-200);
+    background: white;
+}
+
+.topics div {
+    display: flex;
+    width: max-content;
+    animation: slide 40s linear infinite;
+}
+
+.topics span {
+    padding: 18px 30px;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--rose-600);
+    white-space: nowrap;
+}
+
+.topics i {
+    margin-left: 60px;
+    margin-right: -30px;
+    font-size: 13px;
+    color: var(--rose-300);
+}
+
+/* 4. SECTIONS */
+section[id] {
+    padding: 88px 0 0;
+}
+
+.heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin-bottom: 32px;
+}
+
+.heading h2 {
+    font-size: clamp(30px, 3.6vw, 42px);
+}
+
+.heading p {
+    max-width: 520px;
+    margin-top: 8px;
+    color: var(--text);
+}
+
+.trend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.trend-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 350px;
+    padding: 26px;
+    border-radius: 24px;
+    transition: .4s var(--ease);
+}
+
+.trend-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.trend-card > i {
+    position: absolute;
+    right: -28px;
+    bottom: -28px;
+    font-size: 150px;
+    opacity: .1;
+    color: var(--rose-600);
+    transition: transform .8s var(--ease);
+}
+
+.trend-card:hover > i {
+    transform: rotate(25deg) scale(1.08);
+}
+
+.trend-card h3 {
+    margin-top: auto;
+    font-size: 27px;
+}
+
+.trend-card p {
+    margin: 10px 0 22px;
+    color: var(--text);
+}
+
+.trend-card .tag {
+    align-self: flex-start;
+}
+
+.blush {
+    background: #F6EBEF;
+}
+
+.sand {
+    background: #F5EDE4;
+}
+
+.photo-card {
+    color: white;
+    background: var(--dark);
+}
+
+.photo-card > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .5;
+    transition: transform 1.2s var(--ease);
+}
+
+.photo-card:hover > img {
+    transform: scale(1.06);
+}
+
+.photo-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(42, 30, 36, .92) 75%);
+}
+
+.photo-card > :not(img) {
+    position: relative;
+    z-index: 1;
+}
+
+.photo-card p {
+    color: rgba(255, 255, 255, .85);
+}
+
+.card-foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: var(--rose-200);
+    color: var(--rose-700);
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* 5. SONGS */
+.songs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.song {
+    padding: 14px;
+    border-radius: 24px;
+    background: white;
+    border: 1px solid var(--rose-200);
+    transition: .4s var(--ease);
+}
+
+.song:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.cover img {
+    width: 100%;
+    aspect-ratio: 1.5;
+    object-fit: cover;
+    transition: transform .9s var(--ease);
+}
+
+.song:hover .cover img {
+    transform: scale(1.07);
+}
+
+.cover .play {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 54px;
+    height: 54px;
+    font-size: 18px;
+    box-shadow: 0 10px 22px -8px rgba(42, 30, 36, .6);
+}
+
+.cover .bars {
+    position: absolute;
+    left: 16px;
+    bottom: 18px;
+    height: 26px;
+    color: white;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.song.current .bars {
+    opacity: 1;
+}
+
+.song.current,
+.episode.current {
+    border-color: var(--rose-500);
+}
+
+.song-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 6px 6px;
+}
+
+.song-info div {
+    flex: 1;
+    min-width: 0;
+}
+
+.song-info h3 {
+    font-size: 20px;
+}
+
+.song-info p {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.like {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 18px;
+    color: var(--rose-300);
+    transition: .3s;
+}
+
+.like:hover {
+    background: var(--rose-100);
+    color: var(--rose-500);
+}
+
+.like.on {
+    color: var(--rose-500);
+    animation: pop .45s var(--ease);
+}
+
+/* 6. EPISODES */
+.tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filters button {
+    padding: 10px 20px;
+    border: 1px solid var(--rose-200);
+    border-radius: 50px;
+    background: white;
+    font-size: 14px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.filters button:hover {
+    border-color: var(--rose-500);
+}
+
+.filters .active {
+    background: var(--rose-600);
+    border-color: var(--rose-600);
+    color: white;
+}
+
+.sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.sort select {
+    padding: 10px 14px;
+    border: 1px solid var(--rose-200);
+    border-radius: 50px;
+    background: white;
+    color: var(--dark);
+}
+
+.episodes {
+    display: grid;
+    gap: 14px;
+}
+
+.episode {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 22px 16px 16px;
+    border: 1px solid var(--rose-200);
+    border-radius: 20px;
+    background: white;
+    transition: .35s var(--ease);
+}
+
+.episode:hover {
+    transform: translateX(6px);
+    box-shadow: var(--shadow);
+}
+
+.episode > img {
+    width: 92px;
+    height: 92px;
+    border-radius: 14px;
+    object-fit: cover;
+}
+
+.episode-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.episode small {
+    margin-left: 8px;
+    font-size: 13px;
+    color: var(--text);
+}
+
+.episode h3 {
+    margin: 6px 0 2px;
+    font-size: 21px;
+}
+
+.episode p {
+    font-size: 14.5px;
+    color: var(--text);
+}
+
+.episode .bars {
+    color: var(--rose-500);
+    visibility: hidden;
+}
+
+.episode.current .bars {
+    visibility: visible;
+}
+
+.episode time {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.empty {
+    padding: 44px 20px;
+    border: 1px dashed var(--rose-300);
+    border-radius: 20px;
+    text-align: center;
+    color: var(--text);
+}
+
+/* 7. CREATORS AND ABOUT */
+.creators {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.creator {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid var(--rose-200);
+    background: white;
+    transition: .4s var(--ease);
+}
+
+.creator:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.creator img {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px white, 0 0 0 6px var(--rose-300);
+    transition: .4s var(--ease);
+}
+
+.creator:hover img {
+    box-shadow: 0 0 0 4px white, 0 0 0 7px var(--rose-500);
+}
+
+.creator h3 {
+    font-size: 20px;
+}
+
+.creator p {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.creator b {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--rose-600);
+}
+
+.about {
+    position: relative;
+    overflow: hidden;
+    padding: 64px;
+    border-radius: 32px;
+    background: var(--rose-600);
+    color: white;
+}
+
+.about > * {
+    position: relative;
+    z-index: 1;
+    max-width: 580px;
+}
+
+.about h2 {
+    font-size: clamp(32px, 4.4vw, 50px);
+}
+
+.about h2 em {
+    color: var(--rose-200);
+}
+
+.about p {
+    margin: 18px 0 28px;
+    color: rgba(255, 255, 255, .88);
+}
+
+/* Sound rings on the right side */
+.about .rings {
+    position: absolute;
+    z-index: 0;
+    right: 190px;
+    top: 50%;
+}
+
+.rings span {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    margin: -90px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, .35);
+}
+
+.rings i {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 64px;
+    color: var(--rose-200);
+}
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-top: 88px !important;
+    padding: 32px 0;
+    border-top: 1px solid var(--rose-200);
+    font-size: 14px;
+    color: var(--text);
+}
+
+footer .logo {
+    color: var(--dark);
+}
+
+footer nav {
+    display: flex;
+    gap: 22px;
+}
+
+footer nav a:hover {
+    color: var(--rose-600);
+}
+
+/* 8. PLAYER */
+.player {
+    position: fixed;
+    z-index: 60;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--dark);
+    color: white;
+}
+
+.player > div {
+    display: grid;
+    grid-template-columns: 1fr auto 2fr auto;
+    align-items: center;
+    gap: 28px;
+    height: 84px;
+}
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.track img {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.track div {
+    min-width: 0;
+}
+
+.track strong,
+.track span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track strong {
+    font-size: 15px;
+}
+
+.track span {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .7);
+}
+
+.controls,
+.extra {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.controls button:not(.play),
+.extra button {
+    position: relative;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, .75);
+    transition: .25s;
+}
+
+.controls button:not(.play):hover,
+.extra button:hover {
+    color: white;
+    background: rgba(255, 255, 255, .12);
+}
+
+.controls button.on {
+    color: var(--rose-300) !important;
+}
+
+.controls button.one::after {
+    content: "1";
+    position: absolute;
+    right: 5px;
+    top: 3px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.controls .play {
+    margin: 0 8px;
+    background: var(--rose-500);
+}
+
+.seek {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, .75);
+}
+
+.seek .wave {
+    flex: 1;
+    height: 36px;
+    color: rgba(255, 255, 255, .25);
+}
+
+.seek .filled {
+    color: var(--rose-300);
+}
+
+.seek input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.seek .wave:focus-within {
+    outline: 2px solid var(--rose-300);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.extra #speed {
+    min-width: 54px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .1);
+}
+
+.extra input {
+    width: 84px;
+    accent-color: var(--rose-300);
+    cursor: pointer;
+}
+
+.message {
+    position: fixed;
+    z-index: 70;
+    left: 50%;
+    bottom: 104px;
+    padding: 12px 22px;
+    border-radius: 50px;
+    background: var(--dark);
+    color: white;
+    font-size: 14px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 20px);
+    transition: .35s var(--ease);
+}
+
+.message.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* 9. ANIMATIONS */
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes pop { 40% { transform: scale(1.45); } }
+@keyframes comeUp { from { opacity: 0; transform: translateY(40px); } }
+@keyframes recordOut { from { opacity: 0; transform: translateX(-130px) rotate(-140deg); } }
+@keyframes beat {
+    0%, 100% { transform: scaleY(.25); }
+    30% { transform: scaleY(1); }
+    60% { transform: scaleY(.5); }
+    80% { transform: scaleY(.85); }
+}
+@keyframes flyNote {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(34px, -130px) rotate(28deg); }
+}
+@keyframes ring {
+    from { opacity: 1; transform: scale(.5); }
+    to { opacity: 0; transform: scale(2.6); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-text > * {
+        animation: comeUp .9s var(--ease) backwards;
+    }
+    .hero-text > :nth-child(2) { animation-delay: .12s; }
+    .hero-text > :nth-child(3) { animation-delay: .24s; }
+    .hero-text > :nth-child(4) { animation-delay: .36s; }
+    .hero-photo { animation: comeUp 1s var(--ease) .15s backwards; }
+    .record-slide { animation: recordOut 1.3s var(--ease) .7s backwards; }
+
+    .playing .current .bars span,
+    .playing .notes i {
+        animation: beat 1s ease-in-out infinite;
+    }
+    .bars span:nth-child(2) { animation-delay: -.35s !important; }
+    .bars span:nth-child(3) { animation-delay: -.7s !important; }
+    .bars span:nth-child(4) { animation-delay: -.15s !important; }
+
+    .playing .notes i { animation: flyNote 3s ease-out infinite; }
+    .notes i:nth-child(2) { right: 60px; animation-delay: 1s !important; }
+    .notes i:nth-child(3) { right: 14px; animation-delay: 2s !important; }
+
+    .rings span { animation: ring 4.5s ease-out infinite; }
+    .rings span:nth-child(2) { animation-delay: -1.5s; }
+    .rings span:nth-child(3) { animation-delay: -3s; }
+
+    .wave .filled { transition: clip-path .25s linear; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.topics:hover div {
+    animation-play-state: paused;
+}
+
+/* 10. TABLET AND PHONE */
+@media (max-width: 1080px) {
+    .hero { gap: 40px; }
+    .links { gap: 22px; }
+    .search { width: 190px; }
+    .record { width: 220px; height: 220px; }
+    .hero-art { padding-right: 50px; }
+    .songs { grid-template-columns: repeat(2, 1fr); }
+    .creators { gap: 16px; }
+    .creator { flex-direction: column; padding: 28px 16px; text-align: center; }
+    .extra input { display: none; }
+    .player > div { gap: 18px; grid-template-columns: 1fr auto 1.4fr auto; }
+    .about > * { max-width: 62%; }
+    .about .rings { right: 110px; }
+}
+
+@media (max-width: 860px) {
+    .container { width: calc(100% - 40px); }
+    .nav { height: 66px; flex-wrap: wrap; }
+    .menu-btn { display: block; }
+    .links,
+    .nav .search { display: none; }
+    .nav.open {
+        height: auto;
+        padding: 11px 0 18px;
+        row-gap: 14px;
+    }
+    .nav.open .links {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        font-size: 17px;
+    }
+    .nav.open .links a { padding: 11px 4px; }
+    .nav.open .links a::after { display: none; }
+    .nav.open .search {
+        order: 4;
+        display: block;
+        width: 100%;
+    }
+    .nav-right { display: block; margin-left: auto; }
+    .search input { font-size: 16px; padding-block: 12px; }
+
+    .hero { grid-template-columns: minmax(0, 1fr); padding: 36px 0 48px; }
+    .hero-text > p { font-size: 17px; }
+    .hero-photo > img { height: 400px; }
+    .trend { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .trend-card { min-height: 270px; }
+    section[id] { padding-top: 64px; }
+    .about { padding: 44px 28px; }
+    .about > * { max-width: 580px; }
+    .about .rings { right: 0; top: 100%; opacity: .5; }
+    .rings i { display: none; }
+    footer { margin-top: 64px !important; }
+
+    /* Player: name and buttons first, sound wave below */
+    body { padding-bottom: 128px; }
+    .player > div {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 10px;
+        height: auto;
+        padding: 10px 0 12px;
+    }
+    .seek { grid-column: 1 / -1; }
+    .seek .wave { height: 26px; }
+    .extra { display: none; }
+    .message { bottom: 132px; width: max-content; max-width: 90vw; }
+}
+
+@media (max-width: 600px) {
+    .notice { font-size: 12.5px; line-height: 1.4; padding-left: 20px; }
+    .songs { gap: 14px; }
+    .creators { grid-template-columns: minmax(0, 1fr); }
+    .creator { flex-direction: row; padding: 22px; text-align: left; }
+    .hero-photo > img { height: 350px; }
+    .record { width: 180px; height: 180px; }
+    .hero-art { padding-right: 36px; }
+    .topics span { font-size: 18px; padding-block: 14px; }
+    .filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: calc(100% + 40px);
+        margin: 0 -20px;
+        padding: 2px 20px 6px;
+        scrollbar-width: none;
+    }
+    .filters button { white-space: nowrap; }
+    .episode { gap: 14px; padding: 14px; align-items: flex-start; flex-wrap: wrap; }
+    .episode:hover { transform: none; }
+    .episode > img { width: 68px; height: 68px; }
+    .episode-info { flex-basis: calc(100% - 84px); }
+    .episode h3 { font-size: 19px; }
+    .episode .play { order: 1; }
+    .episode time { order: 2; align-self: center; }
+    .episode .bars { order: 3; align-self: center; margin-left: auto; }
+    .controls #shuffle,
+    .controls #repeat { display: none; }
+    .controls .play { margin: 0 2px; }
+    .controls { gap: 0; }
+}
+
+@media (max-width: 500px) {
+    .songs { grid-template-columns: minmax(0, 1fr); }
+}

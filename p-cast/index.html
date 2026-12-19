@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-Cast | Stories Worth Listening To</title>
+    <meta name="description" content="P-Cast is a small home for thoughtful podcasts and calm original music.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="top">
+    <div class="notice" id="notice">
+        New episodes every Tuesday and Thursday
+        <button type="button" id="closeNotice" aria-label="Close this message"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <header class="nav container" id="nav">
+        <a href="#home" class="logo">P-Cast<span>.</span></a>
+        <nav class="links" id="links" aria-label="Main">
+            <a href="#trending">Trending</a>
+            <a href="#songs">Songs</a>
+            <a href="#episodes">Episodes</a>
+            <a href="#creators">Creators</a>
+            <a href="#about">About</a>
+        </nav>
+        <div class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="search" placeholder="Search" aria-label="Search songs and episodes">
+        </div>
+        <div class="nav-right">
+            <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+</div>
+
+<main id="home">
+
+    <!-- HERO -->
+    <div class="hero container">
+        <div class="hero-text">
+            <h1>A little more <em>inspiration</em> in your everyday.</h1>
+            <p>Find your next favourite voice. Explore thoughtful conversations, fresh ideas, and human stories that stay with you long after the episode ends.</p>
+            <div class="hero-buttons">
+                <a href="#episodes" class="btn btn-main">Explore episodes <i class="fa-solid fa-arrow-right"></i></a>
+                <button type="button" class="btn btn-light" data-play="morning-rose" data-text="Play a song|Pause the song"><i class="fa-solid fa-play"></i> <span>Play a song</span></button>
+            </div>
+            <div class="listeners">
+                <div class="faces">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="">
+                </div>
+                <div><strong>Made for curious minds</strong> Fresh voices, every single week</div>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="record-slide"><div class="record"></div></div>
+            <div class="notes" aria-hidden="true"><i class="fa-solid fa-music"></i><i class="fa-solid fa-music"></i><i class="fa-solid fa-music"></i></div>
+            <div class="hero-photo">
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=80" alt="Podcast microphone in a studio">
+                <div class="now">
+                    <div class="now-info">
+                        <strong id="nowTitle"></strong>
+                        <div class="wave" data-wave></div>
+                    </div>
+                    <button type="button" class="play" data-toggle aria-label="Play"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPICS (script.js repeats this line) -->
+    <div class="topics" aria-hidden="true">
+        <div id="topics">
+            <span>Curated conversations<i class="fa-solid fa-music"></i></span>
+            <span>Real stories, real people<i class="fa-solid fa-music"></i></span>
+            <span>Your pace, your playlist<i class="fa-solid fa-music"></i></span>
+            <span>Calm original songs<i class="fa-solid fa-music"></i></span>
+            <span>Good vibes only<i class="fa-solid fa-music"></i></span>
+        </div>
+    </div>
+
+    <!-- TRENDING -->
+    <section id="trending" class="container">
+        <div class="heading">
+            <div>
+                <h2>Popular and <em>trending</em></h2>
+                <p>A good place to start if you are new here.</p>
+            </div>
+        </div>
+        <div class="trend">
+            <article class="trend-card photo-card reveal">
+                <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80" alt="">
+                <span class="tag">Editor's pick</span>
+                <h3>The Art of Starting Again</h3>
+                <p>Small steps, brave choices, and the quiet beauty of beginning again.</p>
+                <div class="card-foot"><button type="button" class="play" data-play="starting-again"><i class="fa-solid fa-play"></i></button> Olivia Harper</div>
+            </article>
+            <article class="trend-card blush reveal">
+                <i class="fa-solid fa-sun"></i>
+                <span class="tag">Wellness</span>
+                <h3>Make Room for You</h3>
+                <p>Finding a little calm and mental clarity in a very loud world.</p>
+                <div class="card-foot"><button type="button" class="play" data-play="make-room"><i class="fa-solid fa-play"></i></button> Ava Martinez</div>
+            </article>
+            <article class="trend-card sand reveal">
+                <i class="fa-solid fa-asterisk"></i>
+                <span class="tag">Design</span>
+                <h3>Ideas After Hours</h3>
+                <p>How curious people keep creating outside their nine to five.</p>
+                <div class="card-foot"><button type="button" class="play" data-play="ideas-after-hours"><i class="fa-solid fa-play"></i></button> Ethan Lewis</div>
+            </article>
+        </div>
+    </section>
+
+    <!-- SONGS (cards come from tracks.js) -->
+    <section id="songs" class="container">
+        <div class="heading">
+            <div>
+                <h2>Songs for <em>every mood</em></h2>
+                <p>Six original instrumentals for mornings, work, rain and rest.</p>
+            </div>
+            <button type="button" class="btn btn-light" id="shuffleAll"><i class="fa-solid fa-shuffle"></i> Shuffle songs</button>
+        </div>
+        <div class="songs" id="songList"></div>
+    </section>
+
+    <!-- EPISODES (cards come from tracks.js) -->
+    <section id="episodes" class="container">
+        <div class="heading">
+            <div>
+                <h2>Explore all <em>episodes</em></h2>
+                <p>Short listens you can finish before your tea gets cold.</p>
+            </div>
+        </div>
+        <div class="tools">
+            <div class="filters" id="filters">
+                <button type="button" class="active" data-topic="All">All episodes</button>
+                <button type="button" data-topic="Technology">Technology</button>
+                <button type="button" data-topic="Business">Business</button>
+                <button type="button" data-topic="Design">Design</button>
+                <button type="button" data-topic="Wellness">Wellness</button>
+                <button type="button" data-topic="Education">Education</button>
+            </div>
+            <label class="sort">Sort by
+                <select id="sort">
+                    <option value="new">Latest first</option>
+                    <option value="old">Oldest first</option>
+                    <option value="name">A to Z</option>
+                </select>
+            </label>
+        </div>
+        <div class="episodes" id="episodeList"></div>
+    </section>
+
+    <!-- CREATORS -->
+    <section id="creators" class="container">
+        <div class="heading">
+            <div>
+                <h2>Meet the <em>creators</em></h2>
+                <p>Honest thoughts. Different perspectives. One lovely place to listen.</p>
+            </div>
+        </div>
+        <div class="creators">
+            <article class="creator reveal">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Olivia Harper">
+                <div><h3>Olivia Harper</h3><p>Mindfulness and everyday life</p><b>Host of Soft Reset</b></div>
+            </article>
+            <article class="creator reveal">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80" alt="Ethan Lewis">
+                <div><h3>Ethan Lewis</h3><p>Technology and big ideas</p><b>Host of Next Thought</b></div>
+            </article>
+            <article class="creator reveal">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80" alt="Ava Martinez">
+                <div><h3>Ava Martinez</h3><p>Creativity and culture</p><b>Host of Open Notes</b></div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+        <div class="about reveal">
+            <h2>Life sounds better when we <em>listen.</em></h2>
+            <p>P-Cast brings together stories, conversations and ideas from voices worth hearing. Whether you're on your commute, taking a break or winding down, there's something here for you.</p>
+            <a href="#episodes" class="btn btn-light" style="color: var(--rose-700)">Find your next episode <i class="fa-solid fa-arrow-right"></i></a>
+            <div class="rings" aria-hidden="true"><span></span><span></span><span></span><i class="fa-solid fa-podcast"></i></div>
+        </div>
+    </section>
+</main>
+
+<footer class="container">
+    <a href="#home" class="logo">P-Cast<span>.</span></a>
+    <nav aria-label="Footer">
+        <a href="#songs">Songs</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#about">About</a>
+    </nav>
+    <p>© 2026 P-Cast. All rights reserved.</p>
+</footer>
+
+<!-- PLAYER -->
+<div class="player" role="region" aria-label="Audio player">
+    <div class="container">
+        <div class="track">
+            <img id="playerCover" alt="">
+            <div><strong id="playerTitle"></strong><span id="playerArtist"></span></div>
+        </div>
+        <div class="controls">
+            <button type="button" id="shuffle" aria-label="Shuffle" aria-pressed="false"><i class="fa-solid fa-shuffle"></i></button>
+            <button type="button" id="prev" aria-label="Previous"><i class="fa-solid fa-backward-step"></i></button>
+            <button type="button" class="play" data-toggle aria-label="Play"><i class="fa-solid fa-play"></i></button>
+            <button type="button" id="next" aria-label="Next"><i class="fa-solid fa-forward-step"></i></button>
+            <button type="button" id="repeat" aria-label="Repeat: off"><i class="fa-solid fa-repeat"></i></button>
+        </div>
+        <div class="seek">
+            <span id="timeNow">0:00</span>
+            <div class="wave" data-wave><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Move in the track"></div>
+            <span id="timeAll">0:00</span>
+        </div>
+        <div class="extra">
+            <button type="button" id="speed" aria-label="Playback speed">1x</button>
+            <button type="button" id="mute" aria-label="Mute"><i class="fa-solid fa-volume-high"></i></button>
+            <input type="range" id="volume" min="0" max="100" value="80" aria-label="Volume">
+        </div>
+    </div>
+</div>
+<div class="message" id="message" role="status"></div>
+<audio id="audio" preload="metadata"></audio>
+
+<script src="tracks.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
